@@ -62,102 +62,24 @@ module "security_groups" {
   }
 }
 
-Inputs
-Name
+## Inputs
+| Name                  | Description                                                                     | Type                                                                                                                                                                                                      | Default | Required |
+| --------------------- | ------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- | -------- |
+| `resource_group_name` | The name of the existing Azure Resource Group where the NSGs will be deployed.  | `string`                                                                                                                                                                                                  | n/a     | ✅ Yes    |
+| `environment`         | The environment name (e.g., `dev`, `prod`) to prefix NSG names.                 | `string`                                                                                                                                                                                                  | n/a     | ✅ Yes    |
+| `web_ingress_rules`   | A list of objects defining inbound security rules for the web tier NSG.         | `list(object({ name = string, priority = number, protocol = string, source_port_range = string, destination_port_range = string, source_address_prefix = string, destination_address_prefix = string }))` | `[]`    | ❌ No     |
+| `app_ingress_rules`   | A list of objects defining inbound security rules for the application tier NSG. | `list(object({ name = string, priority = number, protocol = string, source_port_range = string, destination_port_range = string, source_address_prefix = string, destination_address_prefix = string }))` | `[]`    | ❌ No     |
+| `db_ingress_rules`    | A list of objects defining inbound security rules for the database tier NSG.    | `list(object({ name = string, priority = number, protocol = string, source_port_range = string, destination_port_range = string, source_address_prefix = string, destination_address_prefix = string }))` | `[]`    | ❌ No     |
+| `tags`                | A map of tags to assign to the resources.                                       | `map(string)`                                                                                                                                                                                             | `{}`    | ❌ No     |
 
-Description
+## Outputs
 
-Type
+| Name           | Description                                              |
+| -------------- | -------------------------------------------------------- |
+| `web_nsg_id`   | The ID of the web tier Network Security Group.           |
+| `app_nsg_id`   | The ID of the application tier Network Security Group.   |
+| `db_nsg_id`    | The ID of the database tier Network Security Group.      |
+| `web_nsg_name` | The name of the web tier Network Security Group.         |
+| `app_nsg_name` | The name of the application tier Network Security Group. |
+| `db_nsg_name`  | The name of the database tier Network Security Group.    |
 
-Default
-
-Required
-
-resource_group_name
-
-The name of the existing Azure Resource Group where the NSGs will be deployed.
-
-string
-
-n/a
-
-yes
-
-environment
-
-The environment name (e.g., 'dev', 'prod') to prefix NSG names.
-
-string
-
-n/a
-
-yes
-
-web_ingress_rules
-
-A list of objects defining inbound security rules for the web tier NSG.
-
-list(object({ name = string, priority = number, protocol = string, source_port_range = string, destination_port_range = string, source_address_prefix = string, destination_address_prefix = string }))
-
-[]
-
-no
-
-app_ingress_rules
-
-A list of objects defining inbound security rules for the application tier NSG.
-
-list(object({ name = string, priority = number, protocol = string, source_port_range = string, destination_port_range = string, source_address_prefix = string, destination_address_prefix = string }))
-
-[]
-
-no
-
-db_ingress_rules
-
-A list of objects defining inbound security rules for the database tier NSG.
-
-list(object({ name = string, priority = number, protocol = string, source_port_range = string, destination_port_range = string, source_address_prefix = string, destination_address_prefix = string }))
-
-[]
-
-no
-
-tags
-
-A map of tags to assign to the resources.
-
-map(string)
-
-{}
-
-no
-
-Outputs
-Name
-
-Description
-
-web_nsg_id
-
-The ID of the web tier Network Security Group.
-
-app_nsg_id
-
-The ID of the application tier Network Security Group.
-
-db_nsg_id
-
-The ID of the database tier Network Security Group.
-
-web_nsg_name
-
-The name of the web tier Network Security Group.
-
-app_nsg_name
-
-The name of the application tier Network Security Group.
-
-db_nsg_name
-
-The name of the database tier Network Security Group.
