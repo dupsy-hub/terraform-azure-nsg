@@ -1,4 +1,4 @@
-Terraform Azure Network Security Group (NSG) Module
+# Terraform Azure Network Security Group (NSG) Module
 This module creates Azure Network Security Groups (NSGs) for common application tiers: web, application, and database. It allows you to define custom inbound security rules for each NSG.
 
 Usage
