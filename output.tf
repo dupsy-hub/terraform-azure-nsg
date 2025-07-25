@@ -39,3 +39,7 @@ output "db_nsg_name" {
   description = "The name of the database tier Network Security Group."
   value       = azurerm_network_security_group.db_nsg.name
 }
+
+output "db_ingress_rules_debug" {
+  value = var.db_ingress_rules
+}
