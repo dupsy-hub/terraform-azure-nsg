@@ -13,87 +13,27 @@ variable "location" {
   type        = string
 }
 
-
-variable "web_ingress_rules" {
-  description = "Example web ingress rules."
-  type = list(object({
-    name                       = string
-    priority                   = number
-    protocol                   = string
-    source_port_range          = string
-    destination_port_range     = string
-    source_address_prefix      = string
-    destination_address_prefix = string
-  }))
-  default = [
-    {
-      name                       = "AllowHTTP"
-      priority                   = 100
-      protocol                   = "Tcp"
-      source_port_range          = "*"
-      destination_port_range     = "80"
-      source_address_prefix      = "Internet"
-      destination_address_prefix = "*"
-    },
-    {
-      name                       = "AllowHTTPS"
-      priority                   = 110
-      protocol                   = "Tcp"
-      source_port_range          = "*"
-      destination_port_range     = "443"
-      source_address_prefix      = "Internet"
-      destination_address_prefix = "*"
-    }
-  ]
+variable "source_cidrs_by_tier" {
+  description = "Map of subnet CIDRs grouped by tier (e.g. web, api, data)"
+  type        = map(list(string))
 }
 
-variable "app_ingress_rules" {
-  description = "Example app ingress rules."
-  type = list(object({
-    name                       = string
-    priority                   = number
-    protocol                   = string
-    source_port_range          = string
-    destination_port_range     = string
-    source_address_prefix      = string
-    destination_address_prefix = string
+
+variable "nsgs" {
+  description = "Map of NSGs with their rule sets"
+  type = map(object({
+    rules = list(object({
+      name                       = string
+      priority                   = number
+      protocol                   = string
+      source_port_range          = string
+      destination_port_range     = string
+      source_address_prefix      = string
+      destination_address_prefix = string
+    }))
   }))
-  default = [
-    {
-      name                       = "AllowWebToApp"
-      priority                   = 100
-      protocol                   = "Tcp"
-      source_port_range          = "*"
-      destination_port_range     = "8080"
-      source_address_prefix      = "10.0.0.0/22"
-      destination_address_prefix = "*"
-    }
-  ]
 }
 
-variable "db_ingress_rules" {
-  description = "Example db ingress rules."
-  type = list(object({
-    name                       = string
-    priority                   = number
-    protocol                   = string
-    source_port_range          = string
-    destination_port_range     = string
-    source_address_prefix      = string
-    destination_address_prefix = string
-  }))
-  default = [
-    {
-      name                       = "AllowAppToDB"
-      priority                   = 100
-      protocol                   = "Tcp"
-      source_port_range          = "*"
-      destination_port_range     = "5432"
-      source_address_prefix      = "10.0.0.0/22"
-      destination_address_prefix = "*"
-    }
-  ]
-}
 
 variable "tags" {
   description = "A map of tags to assign to the resources."
