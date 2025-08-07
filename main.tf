@@ -1,13 +1,3 @@
-
-terraform {
-  required_providers {
-    azurerm = {
-      source  = "hashicorp/azurerm"
-      version = "~> 3.30" # Ensure a compatible version for NSG features
-    }
-  }
-}
-
 resource "azurerm_network_security_group" "this" {
   for_each = var.nsgs
 
